@@ -10,11 +10,7 @@ import type { CpuStatus } from './simulator/protocol';
  * WAITING_FOR_INPUT – Worker blocked on stdin (inputRequest non-null).
  */
 export type LogicalState =
-  | 'EMPTY'
-  | 'READY'
-  | 'EXECUTING'
-  | 'ENDED'
-  | 'WAITING_FOR_INPUT';
+  'EMPTY' | 'READY' | 'EXECUTING' | 'ENDED' | 'WAITING_FOR_INPUT';
 
 /**
  * Derives the logical UI state from the three observable simulator values.
