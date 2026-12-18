@@ -1,66 +1,93 @@
 {
   extends: ["config:recommended"],
+  // Batch updates: Renovate opens/updates PRs only on Monday mornings, so
+  // notifications arrive once a week instead of every day. Security fixes
+  // (vulnerabilityAlerts) ignore the schedule.
+  timezone: "Europe/Rome",
+  schedule: ["before 6am on monday"],
   minimumReleaseAge: "2 days",
   lockFileMaintenance: {
     enabled: true,
     automerge: true,
+    schedule: ["before 6am on the first day of the month"],
+  },
+  vulnerabilityAlerts: {
+    labels: ["security"],
   },
   packageRules: [
-    // Automerge all devDependencies - they don't affect production builds
+    // One weekly PR with all patch updates and all minor updates of dev
+    // dependencies. Automerged once the required checks pass.
     {
-      matchDepTypes: ["devDependencies"],
-      automerge: true,
-    },
-    // Automerge patch updates for all dependencies - patches are backward-compatible
-    {
+      groupName: "non-major dev dependencies and patches",
+      groupSlug: "non-major-dev",
       matchUpdateTypes: ["patch"],
       automerge: true,
     },
-    // Automerge minor updates for test dependencies
     {
+      groupName: "non-major dev dependencies and patches",
+      groupSlug: "non-major-dev",
+      matchDepTypes: ["devDependencies"],
+      matchUpdateTypes: ["minor"],
+      automerge: true,
+    },
+    {
+      groupName: "non-major dev dependencies and patches",
+      groupSlug: "non-major-dev",
       matchPackageNames: ["/junit/", "/@playwright/", "/playwright/"],
       matchUpdateTypes: ["minor"],
       automerge: true,
     },
-    // Automerge minor updates for Gradle plugins
     {
+      groupName: "non-major dev dependencies and patches",
+      groupSlug: "non-major-dev",
       matchManagers: ["gradle"],
       matchDepTypes: ["plugin"],
       matchUpdateTypes: ["minor"],
       automerge: true,
     },
-    // Automerge GitHub Actions updates (all update types) once CI is green.
-    // Renovate enables merge only after required status checks pass.
+    // One weekly PR with minor updates of production dependencies (npm and
+    // Gradle). Needs a manual review before merging.
     {
+      groupName: "non-major production dependencies",
+      groupSlug: "non-major-prod",
+      matchDepTypes: ["dependencies", "implementation", "compileOnly", "runtimeOnly"],
+      matchUpdateTypes: ["minor"],
+    },
+    // 0.x packages (e.g. monaco-editor) can break on "minor" bumps: one PR
+    // each, manual review.
+    {
+      matchCurrentVersion: "/^0\\./",
+      matchUpdateTypes: ["minor"],
+      groupName: null,
+      automerge: false,
+    },
+    // Toolchain (Node.js, Python, Gradle wrapper, Java devcontainer image) in
+    // every file that pins it: one PR, manual review.
+    {
+      groupName: "toolchain",
+      groupSlug: "toolchain",
+      matchDepNames: ["node", "python", "gradle", "mcr.microsoft.com/devcontainers/java"],
+      automerge: false,
+    },
+    // GitHub Actions: one PR with every update type, automerged once CI is
+    // green.
+    {
+      groupName: "GitHub Actions",
+      groupSlug: "github-actions",
       matchManagers: ["github-actions"],
+      matchDepNames: ["!node", "!python"],
       automerge: true,
     },
-    // Group React-related dependencies together
+    // Majors stay one PR per package, except for these families.
     {
       groupName: "React packages",
-      matchPackageNames: ["react", "react-dom", "react-redux", "/react-/"],
+      matchPackageNames: ["react", "react-dom", "@types/react", "@types/react-dom", "/^react-/"],
+      matchUpdateTypes: ["major"],
     },
-    // Group MUI packages together
     {
       groupName: "MUI packages",
-      matchPackageNames: ["/@mui/", "/@emotion/"],
-    },
-    // Group Babel packages together
-    {
-      groupName: "Babel packages",
-      matchPackageNames: ["/@babel/"],
-    },
-    // Group webpack packages together
-    {
-      groupName: "webpack packages",
-      matchPackageNames: ["/webpack/"],
-    },
-    // Group Biome packages together and automerge minor updates
-    {
-      groupName: "Biome packages",
-      matchPackageNames: ["/biome/"],
-      matchUpdateTypes: ["minor"],
-      automerge: true,
+      matchPackageNames: ["/^@mui//", "/^@emotion//"],
+      matchUpdateTypes: ["major"],
     },
   ],
 }
