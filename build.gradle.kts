@@ -45,13 +45,23 @@ repositories {
     mavenCentral()
 }
 
+// Lock every configuration's resolved versions in gradle.lockfile. Some
+// transitive dependencies (Eclipse JDT bundles pulled in by gwt-dev) declare
+// version ranges, which otherwise make Gradle list versions on Maven Central on
+// every uncached build and fail CI when Maven Central rate-limits us (HTTP 429).
+// Renovate updates the lockfile together with build.gradle.kts.
+// To refresh it by hand: ./gradlew dependencies --write-locks
+dependencyLocking {
+    lockAllConfigurations()
+}
+
 dependencies {
     compileOnly("org.gwtproject:gwt-user:2.13.1")
     compileOnly("org.gwtproject:gwt-dev:2.13.1")
-    compileOnly("com.google.elemental2:elemental2-dom:1.3.2")
+    compileOnly("com.google.elemental2:elemental2-dom:1.4.0")
     compileOnly("com.vertispan.rpc:workers:1.0-alpha-8")
     
-    implementation("com.formdev:flatlaf:3.7.2")
+    implementation("com.formdev:flatlaf:3.8")
     implementation("javax.help:javahelp:2.0.05")
     implementation("info.picocli:picocli:4.7.7")
 
@@ -67,7 +77,7 @@ dependencies {
     // GWT Testing
     testImplementation("org.gwtproject:gwt-user:2.13.1")
     testImplementation("org.gwtproject:gwt-dev:2.13.1")
-    testImplementation("com.google.elemental2:elemental2-dom:1.3.2")
+    testImplementation("com.google.elemental2:elemental2-dom:1.4.0")
     testImplementation("com.vertispan.rpc:workers:1.0-alpha-8")
 }
 
