@@ -1,6 +1,6 @@
 # EduMIPS64 ChangeLog
 
-## 1.4.1 (TBD)
+## 1.5.0 (18/12/2026) - Carrubazza
 
 ### Added
 
@@ -20,6 +20,20 @@
   storage, so your code survives page reloads. Also added a new "Restore default
   sample" button to reset the editor back to the bundled sample program.
   (@Copilot, PR #1736)
+- Web UI: full Cycles widget, a temporal instruction-vs-cycle diagram that
+  mirrors the Swing Cycles window. (PR #1940)
+- Web UI: settings moved into a dedicated Settings dialog (gear button), with
+  UI, CPU, Execution and Cache tabs, replacing the inline accordions. (PR #1933)
+- Web UI: drag-and-drop reordering of the dashboard cards (Stats, Pipeline,
+  Registers, Memory, Standard Output), with the layout persisted across visits
+  and keyboard reordering support. (PR #1961)
+- Web UI: browse and open previous versions of the web UI from the About tab.
+  (PR #1831)
+- Web UI: editor pipeline highlights now use the configurable pipeline stage
+  colors. (PR #1884)
+- Web UI: error boundary, loading screen and runtime-error dialog, so worker or
+  rendering failures no longer leave a blank page. The loading screen uses the
+  desktop splash screen artwork. (PRs #1911, #1936)
 
 ### Fixed
 
@@ -30,12 +44,32 @@
   (Issue #1822)
 - Web UI Cache Configuration panel no longer loses focus after each keystroke,
   making input fields much easier to edit. (@davidepatti, PR #1804)
+- Web UI "Structural Stall" counter now includes divider, functional unit and
+  EX stalls, not only memory stalls. (Issue #1818)
+- Web UI pipeline colors now update on every cycle when an execution delay is
+  set, instead of only every 50 cycles. Thanks to @davidepatti for finding it.
+  (PR #1978)
+- Web UI text areas, scrollbars and borders now follow the theme selected in the
+  app instead of the operating system's theme, which could make text invisible.
+  (PR #1846)
+- Web UI help dialog is full-size again. (PR #1852)
+- Linux Electron app no longer shows `Cannot GET /` on startup, and the Chinese
+  PDF manual is now attached to releases. (PR #1745)
+- Snap package builds on the `core26` base again and passes the Snap Store
+  review. (PRs #2114, #2117)
 
 ### Changed
 
 - Web UI now shows the Stats, Pipeline and Registers panels expanded by default
   on a first visit, so the simulator's core views are visible immediately.
   Returning users keep their last layout preference. (@Copilot, Issue #1697)
+- Web UI visual refresh: centralized theme, new light and dark palettes, Inter
+  typeface. Program actions (clear, open, save, restore sample) are grouped in
+  a Program ▾ menu, and run controls appear contextually. (PRs #1903, #1835,
+  #1836)
+- Web UI rewritten in TypeScript and built with Vite, with a much smaller
+  Monaco editor bundle and a larger unit-test suite. (PRs #1919, #1921, #1923,
+  #1927, #1848, #1929)
 
 ## 1.4.0 (03/05/2026) - WalkOfLife
 
